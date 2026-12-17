@@ -1,0 +1,25 @@
+# Design: Golden hour on Route 27
+
+## Sources of every device
+| Device | From |
+|---|---|
+| Golden-hour key light, amber highlights over forest shadows | the live hero: New Brunswick over the Raritan at sunset |
+| Slowly turning "living moss" gradients | the moss-wall art inside the Route 27 store |
+| Vertical slat texture on cream sections | the store's wood-slat walls |
+| Split two-green frame on cards and panels | the frame around the logo wordmark (forest left, leaf right) |
+| Leaf-shaped badges, bullets and the unfurl motion | the three-petal leaf in the logo (cropped from the real logo file, not redrawn) |
+
+## Color roles
+Forest #3D7233 leads immersive sections; leaf #9AB435 is for highlights and active states (on dark grounds only, 6.9:1); CTAs use the brand orange deepened to #B35E1F so white labels pass 4.6:1; cream #F6F2EF and white are the base; brown #5B4834 and charcoal #393430 carry text; silver-sage #C6CFC0 is the one added accent, a nod to the name. Contrast notes sit next to each token in `src/styles/01-base.css`.
+
+## Type
+Display: TeX Gyre Adventor (open revival of ITC Avant Garde Gothic), tight tracking. Text: Figtree. Both self-hosted and subset.
+
+## Motion (all off under reduced motion, all content visible without JavaScript)
+Word-by-word headline rise, reveal with blur-to-sharp, scroll parallax on depth layers, a 3D glass leaf medallion and tilt cards that follow the pointer, a golden light that tracks the pointer in dark sections, a splash where the leaf unfurls and the two greens part (once per session), marquees for brands and deals, a terpene wheel, count-ups on the big numbers.
+
+## Phones
+Section heads centre, CTAs go full width (two share a row, three or more stack), long rows become swipe rails, filters open as a bottom sheet, the pickup bar compacts to Order, Call and Directions.
+
+## Build
+`node src/build.mjs --out dist --base /silverleafnj-com/` renders every page from `src/content/*.json` (captured from the live site) with relative links, so the same build serves from a domain root or a subpath. No dependencies.
