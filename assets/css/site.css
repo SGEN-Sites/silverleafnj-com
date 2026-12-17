@@ -9,6 +9,8 @@
 @font-face { font-family: "Figtree"; src: url("../fonts/figtree-latin-italic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
 @font-face { font-family: "Adventor Fallback"; src: local("Arial"); size-adjust: 106%; ascent-override: 70%; descent-override: 18%; line-gap-override: 0%; }
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; } /* rail edge fades, eased in and out */
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 :root {
   /* brand (verbatim from the live site and the brief) */
@@ -559,7 +561,12 @@ body.page-home { padding-top: 0; }
 .shelf__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 30px; margin-bottom: clamp(24px, 3vw, 40px); }
 .shelf__head .shead { margin-bottom: 0; }
 .rail { position: relative; }
-.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(232px, 21vw, 290px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 24px; margin: -8px -4px 0; scrollbar-width: none; cursor: grab; }
+.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(232px, 21vw, 290px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 24px; margin: -8px -4px 0; scrollbar-width: none; cursor: grab;
+  /* soft edges instead of a hard cut through a card: the right edge fades while more cards wait there, the left once
+     you have scrolled (the rails script toggles .more-l / .at-end; without it the right edge always fades) */
+  --fr: 88px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); transition: --fl .35s var(--ease), --fr .35s var(--ease); }
+.rail.more-l .rail__track { --fl: 64px; }
+.rail.at-end .rail__track { --fr: 0px; }
 .rail__track::-webkit-scrollbar { display: none; }
 .rail__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .rail__track > * { scroll-snap-align: start; }
@@ -569,7 +576,7 @@ body.page-home { padding-top: 0; }
 .rail__nav { display: flex; gap: 8px; justify-content: flex-end; }
 .rail__nav .ibtn { border: 1.5px solid var(--line-2); }
 .rail__nav .ibtn:disabled { opacity: .35; cursor: default; }
-@media (max-width: 700px) { .rail__track { grid-auto-columns: 72%; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); } .rail__nav { display: none; } }
+@media (max-width: 700px) { .rail__track { grid-auto-columns: 72%; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); --fr: 36px; } .rail.more-l .rail__track { --fl: 28px; } .rail.at-end .rail__track { --fr: 0px; } .rail__nav { display: none; } }
 
 /* ---------- tabs */
 .tabs { margin-block: 8px 20px; }
@@ -774,11 +781,13 @@ body.page-home { padding-top: 0; }
 .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 .ticks .ico { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--forest); color: #fff; }
 .ticks--lg li { font-size: 1.15rem; }
-.towns { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.towns a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: var(--pill); background: #fff; box-shadow: var(--shadow-1); text-decoration: none; font-weight: 650; font-size: .95rem; transition: background .25s, color .25s, transform .3s var(--ease); }
+/* towns: an even grid, every pill the same width, name left and a small leaf mark right */
+.towns { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 8px; margin: 0; padding: 0; }
+.towns a { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0 14px 0 16px; border-radius: var(--pill); background: #fff; box-shadow: var(--shadow-1); text-decoration: none; font-weight: 650; font-size: .9rem; white-space: nowrap; transition: background .25s, color .25s, transform .3s var(--ease); }
+.towns a::after { content: ""; flex: none; width: 7px; height: 7px; border-radius: 0 100% 0 100%; background: var(--leaf); transition: background .25s; }
+.towns a:has(.ico)::after { display: none; }
 .towns a:hover { background: var(--forest); color: #fff; transform: translateY(-2px); }
-.towns--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-.towns--grid a { justify-content: space-between; width: 100%; }
+.towns a:hover::after { background: #fff; }
 .quote-big { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
 .progress { position: sticky; top: calc(var(--hdr-h)); z-index: 19; height: 3px; background: transparent; }
 .progress i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--forest), var(--leaf), var(--amber)); }
@@ -978,10 +987,12 @@ body.page-home { padding-top: 0; }
 .deals-band { overflow: hidden; padding-bottom: 0; }
 .deals-band__moss { opacity: .9; }
 .deals-band__in { display: grid; grid-template-columns: auto 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; padding-bottom: clamp(60px, 7vw, 100px); }
-.deals-band__big { display: flex; align-items: flex-start; font-family: var(--f-display); font-weight: 700; line-height: .8; letter-spacing: -.07em; }
+.deals-band__big { display: flex; align-items: stretch; font-family: var(--f-display); font-weight: 700; line-height: .8; letter-spacing: -.07em; }
+/* "%" and "OFF!" stacked beside the numerals, level with their top and their baseline, upright */
+.deals-band__side { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-size: clamp(7rem, 4rem + 13vw, 16rem); padding: .02em 0 .1em .05em; }
 .deals-band__num { font-size: clamp(7rem, 4rem + 13vw, 16rem); padding: .18em .08em .06em .02em; margin: -.18em -.08em -.06em -.02em; background: linear-gradient(170deg, #fff 20%, var(--leaf) 70%, var(--amber) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.deals-band__pct { font-size: clamp(3rem, 2rem + 4vw, 6rem); color: var(--leaf); margin-top: .2em; }
-.deals-band__off { align-self: flex-end; margin: 0 0 .5em -.2em; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); letter-spacing: -.02em; color: #fff; rotate: -8deg; }
+.deals-band__pct { font-size: clamp(3rem, 2rem + 4vw, 6rem); color: var(--leaf); }
+.deals-band__off { font-size: clamp(1.3rem, .9rem + 1.5vw, 2.2rem); line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
 .ticker { position: relative; border-top: 1px solid var(--line-d); background: rgba(13, 25, 18, .45); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker .marquee__track { gap: 0; animation-duration: 70s; }
 .ticker__i { display: inline-flex; align-items: center; gap: 10px; padding: 20px 30px; white-space: nowrap; font-weight: 600; color: var(--on-dark-2); }
@@ -1150,8 +1161,22 @@ body.page-home { padding-top: 0; }
 .radar__home img { width: 70%; }
 .radar__pt { position: absolute; left: var(--x); top: var(--y); padding: 5px 11px; border-radius: var(--pill); background: var(--forest); color: #fff; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-1); }
 .radar--lg { width: min(100%, 520px); }
-.areas__map .towns { justify-content: center; }
+/* towns we serve: copy on the left, a search box over an even grid of towns on the right */
+.areas__in--finder { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.towns-find__bar { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.towns-find__box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px; border-radius: var(--pill); background: #fff; border: 1.5px solid var(--line-2); box-shadow: var(--shadow-1); cursor: text; transition: border-color .2s, box-shadow .2s; }
+.towns-find__box:focus-within { border-color: var(--forest); box-shadow: 0 0 0 4px rgba(154, 180, 53, .22); }
+.towns-find__box .ico { flex: none; width: 20px; height: 20px; color: var(--forest); }
+.towns-find__box input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; outline: 0; font: inherit; font-size: 1rem; color: var(--ink); }
+.towns-find__n { flex: none; margin: 0; font-size: .875rem; font-weight: 700; color: var(--ink-3); }
+.towns-find .towns { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 33 towns = 11 full rows of 3 */
+.towns-find .towns a { min-height: 40px; }
+@media (min-width: 901px) and (max-width: 1180px) { .towns-find .towns a { padding: 0 10px 0 12px; font-size: .84rem; } }
+.towns-find__none { margin: 12px 0 0; padding: 14px 18px; border-radius: var(--r-m); background: var(--sage-2); color: var(--forest-2); font-weight: 600; }
+.towns-find__more { width: 100%; margin-top: 12px; }
+.js .towns-find.is-collapsed .towns li:nth-child(n + 11) { display: none; }
 @media (max-width: 900px) { .areas__in { grid-template-columns: 1fr; } .areas__copy { text-align: center; } .areas__copy .kicker { justify-content: center; } .areas__note { justify-content: center; text-align: left; } }
+@media (max-width: 600px) { .towns-find .towns { grid-template-columns: repeat(2, minmax(0, 1fr)); } .towns-find .towns li:last-child:nth-child(odd) { grid-column: 1 / -1; } .towns a { padding: 0 12px 0 14px; font-size: .875rem; } }
 
 /* ---------- learn */
 .learn__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: clamp(28px, 4vw, 48px); }

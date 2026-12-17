@@ -266,10 +266,12 @@
   /* ---------------- rails: buttons, drag on desktop */
   run('rails', () => $$('.rail').forEach((r) => {
     const t = $('[data-rail]', r); if (!t) return; const prev = $('[data-rail-prev]', r), next = $('[data-rail-next]', r);
-    const upd = () => { if (prev) prev.disabled = t.scrollLeft < 8; if (next) next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; };
+    /* also drives the soft edges: .more-l fades the left edge once scrolled, .at-end drops the right fade at the end */
+    const upd = () => { if (!t.clientWidth) return; const l = t.scrollLeft > 8, end = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; if (prev) prev.disabled = !l; if (next) next.disabled = end; r.classList.toggle('more-l', l); r.classList.toggle('at-end', end); };
     prev && prev.addEventListener('click', () => t.scrollBy({ left: -t.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
     next && next.addEventListener('click', () => t.scrollBy({ left: t.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
     t.addEventListener('scroll', upd, { passive: true }); upd(); addEventListener('resize', upd);
+    if ('ResizeObserver' in window) new ResizeObserver(upd).observe(t); /* a tab panel shown later gets its edges set too */
     if (fine) { let x0 = 0, s0 = 0, down = false, moved = false; t.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; }); addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; t.classList.add('is-drag'); t.scrollLeft = s0 - dx; } }); addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => t.classList.remove('is-drag'), 0); }); t.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); }
   }));
 
@@ -290,6 +292,19 @@
 
   /* ---------------- map facade, blog chips, deal filters, demo forms, progress, calendar label */
   run('map', () => $$('[data-map-load]').forEach((b) => b.addEventListener('click', () => { const m = b.closest('[data-map]'); const f = document.createElement('iframe'); f.src = m.dataset.src; f.title = 'Map: Silverleaf Dispensary, 1743 NJ-27, Somerset'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; m.appendChild(f); m.classList.add('is-live'); })));
+  /* towns we serve: filter as you type, Enter opens the first match, Escape clears; phones start with ten towns */
+  run('towns', () => $$('[data-towns-find]').forEach((f) => {
+    const q = $('[data-town-q]', f), items = $$('[data-towns] li', f), n = $('[data-town-n]', f), none = $('[data-town-none]', f), more = $('[data-town-more]', f);
+    if (!q || !items.length) return;
+    const total = items.length; const small = matchMedia('(max-width: 600px)');
+    const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+    const fold = () => { const on = small.matches && !q.value.trim() && !f.classList.contains('is-all'); f.classList.toggle('is-collapsed', on); if (more) more.hidden = !on; };
+    const apply = () => { const v = norm(q.value); let shown = 0; items.forEach((li) => { const hit = !v || norm(li.textContent).includes(v); li.hidden = !hit; if (hit) shown++; }); if (n) n.textContent = v ? `${shown} of ${total} towns` : `${total} towns`; if (none) none.hidden = shown > 0; fold(); };
+    q.addEventListener('input', apply);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const hit = items.find((li) => !li.hidden); if (hit && q.value.trim()) { e.preventDefault(); location.href = $('a', hit).href; } } else if (e.key === 'Escape') { q.value = ''; apply(); } });
+    if (more) more.addEventListener('click', () => { f.classList.add('is-all'); fold(); });
+    small.addEventListener('change', fold); apply();
+  }));
   /* price-guide accordion: hover opens on wide screens (CSS); a tap or Enter opens one card and closes the others */
   run('acc', () => $$('[data-accs]').forEach((g) => g.addEventListener('click', (e) => {
     const b = e.target.closest('.acc__btn'); if (!b) return;
