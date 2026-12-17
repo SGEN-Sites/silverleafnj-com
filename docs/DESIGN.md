@@ -11,6 +11,8 @@
 | Leaf-cut image frames (two large rounded corners, two small) | the logo's petals; the only frame shape on the site (no arch windows) |
 | Falling leaves in the hero | the logo's two leaf shapes: the solid almond centre leaf and the outlined side petal |
 | Category icons | the live site's own drawings where one fits (leaf, joint, vape pen, jar), new ones in the same line style for edibles, extracts, beverages and accessories |
+| Category objects that rise out of their tile on hover | one generic studio render per category on the same warm cream ground and upper-left light, so eight tiles read as one set; the object sits beside the clipped backdrop, so its lift, shadow and glow are never cut |
+| Price-guide accordion | a large icon and title at rest; on wide screens the hovered card widens and its details come in beside the title (fixed-width columns, so nothing reflows), on touch screens a tap opens it |
 
 ## Color roles
 Forest #3D7233 leads immersive sections; leaf #9AB435 is for highlights and active states (on dark grounds only, 6.9:1); CTAs use the brand orange deepened to #B35E1F so white labels pass 4.6:1; cream #F6F2EF and white are the base; brown #5B4834 and charcoal #393430 carry text; silver-sage #C6CFC0 is the one added accent, a nod to the name. Contrast notes sit next to each token in `src/styles/01-base.css`.

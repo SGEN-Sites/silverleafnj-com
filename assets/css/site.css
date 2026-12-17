@@ -512,13 +512,20 @@ body.page-home { padding-top: 0; }
 
 /* ---------- category tiles */
 .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); }
-.cat { position: relative; display: flex; flex-direction: column; text-decoration: none; border-radius: var(--r-l); background: #fff; box-shadow: var(--shadow-1); padding: 10px 10px 18px; transform-style: preserve-3d; transition: box-shadow .5s var(--ease); }
-.cat:hover { box-shadow: var(--shadow-2); }
-.cat__arch { position: relative; display: block; aspect-ratio: 1 / 1.02; border-radius: var(--petal-s); overflow: hidden; background: radial-gradient(90% 70% at 50% 100%, rgba(154, 180, 53, .4), transparent 70%), linear-gradient(180deg, var(--cream), #fff); }
+.cat { --pop-y: -16%; --pop-s: 1.12; position: relative; z-index: 0; display: flex; flex-direction: column; text-decoration: none; border-radius: var(--r-l); background: #fff; box-shadow: var(--shadow-1); padding: 10px 10px 18px; transform-style: preserve-3d; transition: box-shadow .5s var(--ease); }
+.cat:hover, .cat:focus-visible { z-index: 3; box-shadow: var(--shadow-2); }
+/* The object is a sibling of the clipped backdrop, never inside it, and no ancestor clips vertically, so it can
+   rise out of the tile on hover with its shadow and glow whole. */
+.cat__stage { position: relative; display: block; aspect-ratio: 1 / 1.02; }
+.cat__arch { position: absolute; inset: 0; display: block; border-radius: var(--petal-s); overflow: hidden; background: radial-gradient(90% 70% at 50% 100%, rgba(154, 180, 53, .4), transparent 70%), linear-gradient(180deg, var(--cream), #fff); }
 .cat__glow { position: absolute; inset: 0; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 196, 120, .4), transparent 60%); opacity: 0; transition: opacity .4s; }
 .cat:hover .cat__glow { opacity: 1; }
-.cat__arch img { position: absolute; inset: 9% 10% 4%; width: 80%; height: 87%; object-fit: contain; mix-blend-mode: multiply; transition: transform .9s var(--ease); }
-.cat:hover .cat__arch img { transform: translateY(-6px) scale(1.06) rotate(-3deg); }
+.cat__obj { position: absolute; left: 8%; top: 6%; width: 84%; height: 90%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 92%; filter: drop-shadow(0 10px 12px rgba(56, 62, 30, .16)); transition: transform .7s cubic-bezier(.3, 1.35, .5, 1), filter .5s var(--ease); }
+@media (hover: hover) {
+  .cat:hover .cat__obj { transform: translateY(var(--pop-y)) scale(var(--pop-s)) rotate(-4deg); filter: drop-shadow(0 26px 22px rgba(40, 58, 22, .3)) drop-shadow(0 0 24px rgba(255, 184, 96, .55)); }
+}
+.cat:focus-visible .cat__obj { transform: translateY(var(--pop-y)) scale(var(--pop-s)) rotate(-4deg); filter: drop-shadow(0 26px 22px rgba(40, 58, 22, .3)) drop-shadow(0 0 24px rgba(255, 184, 96, .55)); }
+@media (prefers-reduced-motion: reduce) { .cat .cat__obj { transform: none !important; } }
 .cat__body { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 16px 8px 0; }
 .cat__ic { grid-row: 1 / 3; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 0 50% 0 50%; background: var(--sage-2); color: var(--forest); }
 .cat__ic .live-ico { width: 24px; height: 24px; }
@@ -529,6 +536,7 @@ body.page-home { padding-top: 0; }
 @media (max-width: 1023px) { .cats { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 700px) {
   .cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scrollbar-width: none; }
+  @media (hover: hover) { .cats { padding-top: 56px; } } /* a scroller clips both axes: room for the hover lift (pointer devices only; phones have no hover) */
   .cats::-webkit-scrollbar { display: none; }
   .cat { flex: 0 0 62%; scroll-snap-align: start; }
 }
@@ -856,56 +864,121 @@ body.page-home { padding-top: 0; }
 .shead--split .kicker { margin-bottom: 12px; }
 .shead--split .shead__lead { margin: 0 0 16px; font-size: 1rem; }
 .cats--compact { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
-.cats--compact .cat { padding: 7px 7px 12px; border-radius: var(--r-m); }
-.cats--compact .cat__arch { aspect-ratio: 1; }
-.cats--compact .cat__arch img { inset: 8%; width: 84%; height: 84%; }
+.cats--compact .cat { --pop-y: -18%; --pop-s: 1.16; padding: 7px 7px 12px; border-radius: var(--r-m); }
+.cats--compact .cat__stage { aspect-ratio: 1; }
+.cats--compact .cat__obj { left: 6%; top: 5%; width: 88%; height: 91%; }
 .cats--compact .cat__body { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; padding: 10px 4px 0; }
 .cats--compact .cat__ic { width: 32px; height: 32px; }
 .cats--compact .cat__ic .live-ico { width: 20px; height: 20px; }
 .cats--compact .cat__t { font-size: .95rem; }
 .cats--compact .cat__go { display: none; }
-.guide--compact { margin-top: 18px; gap: 12px; }
-.guide--compact .guide__card { padding: 16px 18px; }
-.guide--compact .guide__top { margin-bottom: 6px; align-items: center; }
-.guide--compact .guide__top h3 { font-size: 1.02rem; margin-bottom: 4px; }
-.guide--compact .guide__ic { width: 40px; height: 40px; }
-.guide--compact .guide__card > p { font-size: .92rem; margin-bottom: 8px; }
-.guide--compact ul { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.guide--compact li { padding: 4px 10px; border-radius: var(--pill); background: var(--sage-2); color: var(--forest-2); font-size: .8125rem; font-weight: 600; }
-.guide--compact li::before { display: none; }
-.guide--compact .guide__foot { padding-top: 10px; }
 @media (max-width: 1180px) { .cats--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .shead--split { grid-template-columns: 1fr; text-align: center; } .shead--split .kicker { justify-content: center; } }
-@media (max-width: 700px) {
-  .cats--compact .cat { flex: 0 0 42%; }
-  .guide--compact { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scrollbar-width: none; }
-  .guide--compact::-webkit-scrollbar { display: none; }
-  .guide--compact .guide__card { flex: 0 0 80%; scroll-snap-align: start; }
-}
+@media (max-width: 700px) { .cats--compact .cat { flex: 0 0 42%; } }
 
-/* ---------- express pickup band */
+/* ---------- price guide as an accordion: a big icon and title at rest, the details open on hover (wide screens)
+   or on a tap (tablets, phones, narrow windows). Without JavaScript every card simply shows everything. */
+.accs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.acc { position: relative; border-radius: var(--r-m); background: rgba(255, 255, 255, .72); transition: background .4s var(--ease), box-shadow .5s var(--ease), flex-grow .6s var(--ease); }
+.acc__h { position: relative; margin: 0; font: inherit; }
+.acc__btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.acc__btn:focus-visible { outline: 2px solid var(--forest); outline-offset: -5px; }
+.acc__ic { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 0 50% 0 50%; background: rgba(197, 104, 36, .1); color: var(--orange); transition: transform .5s var(--ease), background .4s var(--ease); }
+.acc__ic .live-ico { width: 30px; height: 30px; }
+.acc__tt { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; min-width: 0; }
+.acc__t { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.18rem, 1.5vw, 1.42rem); line-height: 1.12; letter-spacing: -.015em; color: var(--ink); }
+.acc__plus { display: none; position: absolute; top: 50%; right: 16px; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; background: var(--cream); pointer-events: none; transition: background .3s, transform .45s var(--ease); }
+.acc__plus::before, .acc__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--forest); transition: transform .45s var(--ease), background .3s; }
+.acc__plus::after { transform: rotate(90deg); }
+.acc__inner { padding: 0 18px; }
+.acc__desc { margin: 0 0 10px; font-size: .93rem; color: var(--ink-2); }
+.acc__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; }
+.acc__chips li { padding: 4px 10px; border-radius: var(--pill); background: var(--sage-2); color: var(--forest-2); font-size: .8125rem; font-weight: 600; }
+.acc .guide__foot { margin-bottom: 16px; padding-top: 10px; }
+.js .acc__plus { display: block; }
+.js .acc__btn { padding-right: 58px; }
+@media (max-width: 1239px) {
+  .accs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .js .acc__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease), visibility 0s linear .45s; }
+  .js .acc__inner { min-height: 0; overflow: hidden; }
+  .js .acc.is-open { background: #fff; box-shadow: var(--shadow-2); }
+  .js .acc.is-open .acc__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .45s var(--ease), visibility 0s; }
+  .js .acc.is-open .acc__plus { background: var(--cta); }
+  .js .acc.is-open .acc__plus::before, .js .acc.is-open .acc__plus::after { background: #fff; }
+  .js .acc.is-open .acc__plus::after { transform: rotate(0deg); }
+}
+@media (max-width: 700px) {
+  .accs { grid-template-columns: 1fr; gap: 10px; }
+  .acc__btn { gap: 14px; padding-block: 12px; }
+  .acc__ic { width: 48px; height: 48px; }
+  .acc__ic .live-ico { width: 26px; height: 26px; }
+}
+@media (min-width: 1240px) {
+  /* horizontal accordion: the hovered card widens and its details come in beside the title. Both columns have a
+     fixed width (container units), so nothing reflows while the card grows; the card clips what is not open yet. */
+  .js .accs { display: flex; height: 284px; container-type: inline-size; } /* fits the longest card (three rows of chips) below 1440px */
+  .js .acc { --cw: calc((100cqw - 42px) / 5.5); --ow: calc((100cqw - 42px) * 2.5 / 5.5); flex: 1 1 0; min-width: 0; overflow: hidden; display: grid; grid-template-columns: var(--cw) calc(var(--ow) - var(--cw)); }
+  .js .acc__h { position: static; grid-column: 1; grid-row: 1; height: 100%; }
+  .js .acc__btn { height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 20px; }
+  .js .acc__ic { width: 68px; height: 68px; }
+  .js .acc__ic .live-ico { width: 36px; height: 36px; }
+  .js .acc__plus { top: 18px; right: 18px; margin-top: 0; }
+  .js .acc__desc { padding-right: 40px; } /* the first line clears the open/close button */
+  .js .acc__panel { grid-column: 2; grid-row: 1; height: 100%; opacity: 0; transform: translateX(18px); visibility: hidden; transition: opacity .25s var(--ease), transform .45s var(--ease), visibility 0s linear .25s; }
+  .js .acc__inner { height: 100%; display: flex; flex-direction: column; padding: 22px 22px 18px 2px; }
+  .js .acc .guide__foot { margin: auto 0 0; }
+  .js .accs:not(:hover) .acc.is-open, .js .acc:hover { flex-grow: 2.5; background: #fff; box-shadow: var(--shadow-2); }
+  .js .accs:not(:hover) .acc.is-open .acc__panel, .js .acc:hover .acc__panel { opacity: 1; transform: none; visibility: visible; transition: opacity .4s var(--ease) .15s, transform .55s var(--ease) .1s, visibility 0s; }
+  .js .accs:not(:hover) .acc.is-open .acc__ic, .js .acc:hover .acc__ic { transform: rotate(-8deg) scale(1.05); background: rgba(197, 104, 36, .16); }
+  .js .accs:not(:hover) .acc.is-open .acc__plus, .js .acc:hover .acc__plus { background: var(--cta); transform: rotate(180deg); }
+  .js .accs:not(:hover) .acc.is-open .acc__plus::before, .js .accs:not(:hover) .acc.is-open .acc__plus::after, .js .acc:hover .acc__plus::before, .js .acc:hover .acc__plus::after { background: #fff; }
+  .js .accs:not(:hover) .acc.is-open .acc__plus::after, .js .acc:hover .acc__plus::after { transform: rotate(0deg); }
+}
+@media (min-width: 1240px) {
+  /* keyboard: kept in its own rule so an engine without :has() drops only this */
+  .js .acc:has(:focus-visible) { flex-grow: 2.5; background: #fff; box-shadow: var(--shadow-2); }
+  .js .acc:has(:focus-visible) .acc__panel { opacity: 1; transform: none; visibility: visible; transition: opacity .4s var(--ease) .15s, transform .55s var(--ease) .1s, visibility 0s; }
+}
+@media (min-width: 1440px) { .js .accs { height: 250px; } } /* wider panels: every card's details fit in 242px */
+
+/* ---------- express pickup band, compact: a one-line heading on wide screens, the three steps side by side, a
+   landscape photo framed on both faces, the pickup card on the grass at bottom right (never over a face) */
 .pickup { overflow: hidden; }
 .pickup__moss { opacity: .75; }
-.pickup__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
-.steps { list-style: none; display: grid; gap: 12px; margin: 30px 0 6px; }
-.steps li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r-m); background: rgba(255, 255, 255, .05); border: 1px solid var(--line-d); }
-.steps__n { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 0 50% 0 50%; background: var(--leaf); color: var(--night); font-family: var(--f-display); font-weight: 700; }
-.steps b { display: block; font-family: var(--f-display); color: #fff; font-size: 1.08rem; }
-.steps span { color: var(--on-dark-2); font-size: .95rem; }
-.pickup__art { position: relative; min-height: 560px; }
-.pickup__photo { position: absolute; right: 0; top: 0; width: 78%; aspect-ratio: 4 / 5; box-shadow: var(--shadow-3); }
+.pickup__in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
+.pickup .shead__t { font-size: clamp(2rem, 3.3vw, 3rem); }
+.pickup .shead__lead { margin-top: 14px; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 24px; padding: 0; }
+.steps li { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; border-radius: var(--r-m); background: rgba(255, 255, 255, .05); border: 1px solid var(--line-d); }
+.steps__n { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 0 50% 0 50%; background: var(--leaf); color: var(--night); font-family: var(--f-display); font-weight: 700; font-size: .95rem; }
+.steps b { display: block; margin-bottom: 4px; font-family: var(--f-display); color: #fff; font-size: 1rem; line-height: 1.2; }
+.steps span { color: var(--on-dark-2); font-size: .875rem; line-height: 1.45; }
+.pickup__art { position: relative; padding-bottom: 28px; }
+.pickup__photo { position: relative; width: 100%; aspect-ratio: 4 / 3; box-shadow: var(--shadow-3); }
 .pickup__photo img { width: 100%; height: 100%; object-fit: cover; }
-.ticket { position: absolute; left: 0; bottom: 6%; width: min(330px, 78%); padding: 20px; border-radius: var(--r-l); color: var(--on-dark); transform-style: preserve-3d; }
-.ticket__h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-family: var(--f-display); font-weight: 700; }
+.ticket { position: absolute; right: -10px; bottom: 0; width: min(272px, 54%); padding: 14px 16px; border-radius: var(--r-l); color: var(--on-dark); transform-style: preserve-3d; }
+.ticket__h { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--f-display); font-weight: 700; font-size: .95rem; }
 .ticket__h .ico { color: var(--leaf); }
-.ticket__row { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-d); }
-.ticket__row img { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: #fff; }
-.ticket__row b { display: block; font-size: .92rem; line-height: 1.25; }
+.ticket__row { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line-d); }
+.ticket__row img { width: 36px; height: 36px; object-fit: contain; border-radius: 9px; background: #fff; }
+.ticket__row b { display: block; font-size: .86rem; line-height: 1.2; }
 .ticket__row small { color: var(--on-dark-3); font-size: .78rem; }
-.ticket__row em { font-style: normal; font-family: var(--f-display); font-weight: 700; color: var(--leaf); }
-.ticket__status { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line-d); font-size: .88rem; color: var(--on-dark-2); }
-@media (max-width: 900px) { .pickup__in { grid-template-columns: 1fr; } .pickup__art { min-height: 480px; max-width: 520px; width: 100%; margin-inline: auto; } }
-@media (max-width: 700px) { .pickup__copy { text-align: center; } .pickup__copy .kicker { justify-content: center; } .steps li { text-align: left; } .pickup__art { min-height: 420px; } }
+.ticket__row em { font-style: normal; font-family: var(--f-display); font-weight: 700; font-size: .92rem; color: var(--leaf); }
+.ticket__status { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; padding-top: 9px; border-top: 1px solid var(--line-d); font-size: .82rem; color: var(--on-dark-2); }
+@media (max-width: 900px) { .pickup__in { grid-template-columns: 1fr; } .pickup__art { max-width: 560px; width: 100%; margin-inline: auto; } }
+@media (max-width: 700px) {
+  .pickup__copy { text-align: center; }
+  .pickup__copy .kicker { justify-content: center; }
+  .steps { grid-template-columns: 1fr; gap: 8px; margin: 18px 0 20px; }
+  .steps li { flex-direction: row; align-items: flex-start; gap: 12px; padding: 10px 12px; text-align: left; }
+  .steps__n { width: 28px; height: 28px; font-size: .875rem; }
+  .steps span { font-size: .84rem; line-height: 1.4; }
+  .pickup__art { padding-bottom: 0; }
+  .pickup__photo { aspect-ratio: 16 / 10; }
+  /* overlaps the photo's lower third only (grass and boots; both faces sit higher), two items on a phone */
+  .ticket { position: relative; right: auto; bottom: auto; width: min(290px, 84%); margin: -18.75% 0 0 auto; } /* = 30% of the 16:10 photo height */
+  .ticket__row:nth-of-type(n + 3) { display: none; }
+}
 
 /* ---------- deals band */
 .deals-band { overflow: hidden; padding-bottom: 0; }

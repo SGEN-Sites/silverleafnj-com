@@ -290,6 +290,13 @@
 
   /* ---------------- map facade, blog chips, deal filters, demo forms, progress, calendar label */
   run('map', () => $$('[data-map-load]').forEach((b) => b.addEventListener('click', () => { const m = b.closest('[data-map]'); const f = document.createElement('iframe'); f.src = m.dataset.src; f.title = 'Map: Silverleaf Dispensary, 1743 NJ-27, Somerset'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; m.appendChild(f); m.classList.add('is-live'); })));
+  /* price-guide accordion: hover opens on wide screens (CSS); a tap or Enter opens one card and closes the others */
+  run('acc', () => $$('[data-accs]').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.acc__btn'); if (!b) return;
+    const card = b.closest('.acc'); const open = !card.classList.contains('is-open');
+    $$('.acc.is-open', g).forEach((c) => { c.classList.remove('is-open'); $('.acc__btn', c).setAttribute('aria-expanded', 'false'); });
+    if (open) { card.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+  })));
   run('chips', () => $$('[data-chips]').forEach((g) => { const list = g.nextElementSibling; $$('[data-chip]', g).forEach((b) => b.addEventListener('click', () => { $$('[data-chip]', g).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); $$('[data-tags]', list).forEach((p) => { p.hidden = b.dataset.chip !== 'all' && !p.dataset.tags.split(' ').includes(b.dataset.chip); }); })); }));
   run('deals', () => $$('[data-deal-type]').forEach((b) => b.addEventListener('click', () => { $$('[data-deal-type]').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); const t = b.dataset.dealType; $$('.deal').forEach((d) => d.classList.toggle('is-dim', !!t && !d.dataset.types.split('|').includes(t))); })));
   run('forms', () => $$('[data-demo-form]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); const bad = $$('[required]', f).find((x) => !x.value.trim()); if (bad) { bad.focus(); bad.reportValidity && bad.reportValidity(); return; } $('[data-form-ok]', f).hidden = false; f.reset(); })));

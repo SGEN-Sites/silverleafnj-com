@@ -25,6 +25,8 @@ Preview (noindex): https://sgen-sites.github.io/silverleafnj-com/
 - Product pages (185), menu category, offer and brand pages, search across products and pages, filters and sort.
 - New page types: express pickup, delivery (states the live site's own position: pickup now, delivery launching soon in Franklin Township, Hillsborough and Bridgewater), our location, medical patients, first visit, events, reviews, curated collections, accessibility, HTML sitemap and 404.
 - A 21+ gate with a medical (18+ with card) option that also points every Order button at the right menu, live open/closed status in store time, a sticky express-pickup bar, a terpene explorer, an hours week view and a map that loads on request.
+- **Category tiles with generic product images.** Each of the eight categories (home page and both menus) shows a generic AI product render with no brand, label or text: a bud, three cone pre-rolls, a cartridge, a kraft pouch with gummies, rosin in a glass dish, a balm tin with a dropper bottle, a sage-green seltzer can and a grinder with a glass pipe. They replace the photos of single branded products the tiles used before. Each carries `data-ai="generated"`. On hover the object rises out of its tile; nothing around it clips it, its shadow or its glow.
+- **The price guide as an accordion.** The live site's four "Featured Products" cards now show a large icon and title; the description, featured products, price range and Order Now link open on hover (a tap on touch screens) and stay readable by keyboard and screen reader. Without JavaScript every card shows everything.
 
 ## Addresses
 | Live | Preview |
