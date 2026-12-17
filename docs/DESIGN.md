@@ -4,6 +4,7 @@
 | Device | From |
 |---|---|
 | Golden-hour key light, amber highlights over forest shadows | the live hero: New Brunswick over the Raritan at sunset |
+| One colour grade on every photograph (client photos included; banners, packshots and logos keep their colours) | `tools/filmgrade.py`: finish() for all, golden() first for photos shot cooler or darker than the set |
 | Slowly turning "living moss" gradients | the moss-wall art inside the Route 27 store |
 | Vertical slat texture on cream sections | the store's wood-slat walls |
 | Split two-green frame on cards and panels | the frame around the logo wordmark (forest left, leaf right) |
