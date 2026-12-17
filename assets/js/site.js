@@ -354,8 +354,9 @@
       el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; el.style.setProperty('--mx', `${x}px`); el.style.setProperty('--my', `${y}px`); el.style.translate = `${((x / r.width - .5) * 8).toFixed(1)}px ${((y / r.height - .5) * 6).toFixed(1)}px`; });
       el.addEventListener('pointerleave', () => { el.style.translate = ''; });
     });
-    const hero = $('[data-hero]'); const medal = $('[data-medal] .medal');
-    if (hero) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; hero.style.setProperty('--lx', `${60 + x * 25}%`); hero.style.setProperty('--ly', `${45 + y * 25}%`); if (medal) { medal.style.setProperty('--ry', `${((x - .5) * 36).toFixed(1)}deg`); medal.style.setProperty('--rx', `${((.5 - y) * 26).toFixed(1)}deg`); } });
+    const hero = $('[data-hero]'); const lv = $('[data-leaves]');
+    if (hero) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; hero.style.setProperty('--lx', `${60 + x * 25}%`); hero.style.setProperty('--ly', `${45 + y * 25}%`); if (lv) lv.style.setProperty('--wind', ((x - .5) * 2).toFixed(2)); });
   });
+  run('leaves', () => { const lv = $('[data-leaves]'); const hero = $('[data-hero]'); if (!lv || !hero) return; new IntersectionObserver(([e]) => lv.classList.toggle('is-paused', !e.isIntersecting)).observe(hero); document.addEventListener('visibilitychange', () => lv.classList.toggle('is-paused', document.hidden)); });
   run('marquee', () => { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting))); $$('[data-marquee]').forEach((m) => io.observe(m)); });
 })();
