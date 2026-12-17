@@ -1135,7 +1135,7 @@ body.page-home { padding-top: 0; }
 /* people stay whole: the portrait arch holds a two-person photo, the wide frame holds the wide community photo */
 .collage__a { right: 0; top: 0; width: 62%; aspect-ratio: 4 / 5; border-radius: var(--petal); }
 .collage__b { left: 0; bottom: 2%; width: 78%; aspect-ratio: 2.4 / 1; border-radius: var(--r-l); border: 6px solid var(--night); }
-.collage__c { left: 8%; top: 8%; width: 30%; aspect-ratio: 1; border-radius: 0 50% 0 50%; border: 6px solid var(--night); }
+.collage__c { left: 0; top: 6%; width: 34%; aspect-ratio: 1; border-radius: 0 50% 0 50%; border: 6px solid var(--night); } /* ends at 34%, the big photo starts at 38%: a clear gap */
 .ig { margin-top: clamp(60px, 8vw, 110px); }
 .ig__head { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 22px; text-decoration: none; color: #fff; }
 .ig__head > .ico:first-child { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: linear-gradient(135deg, var(--amber), var(--cta), var(--forest)); color: #fff; }
