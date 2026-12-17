@@ -32,6 +32,7 @@ Preview (noindex): https://sgen-sites.github.io/silverleafnj-com/ · Captured: D
 
 ## Imagery
 - **Client photos, unaltered:** store interior and counter, community photo, the Raritan panoramas, and the licensed stock already on the live site.
+- **Hero panorama, upscaled:** the live hero is 2,076 x 549 px, too small for a full-width hero on retina screens. It is served from a faithful 2x Magnific Precision (ultra-sublime) upscale of the same photograph (4,152 x 1,098), in renditions from 960 to 4,000 px; nothing in the scene was added or changed. It carries `data-ai="upscaled"`.
 - **New lifestyle photos:** nine licensed Freepik stock photos (no AI generation). Each was relit in Magnific with light transfer from the client's own Raritan sunset hero, then given one identical finishing pass (forest-green shadows, amber highlights, soft film contrast). They carry `data-ai="graded"`. They are mood only and never stand in for Silverleaf staff, customers or the store.
 
 ## Measured before publishing

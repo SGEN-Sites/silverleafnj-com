@@ -319,7 +319,7 @@
   /* ---------------- motion layer */
   run('words', () => $$('[data-words]').forEach((el) => {
     let k = 0;
-    const walk = (node) => [...node.childNodes].forEach((n) => { if (n.nodeType === 3) { const parts = n.textContent.split(/(\s+)/); const frag = document.createDocumentFragment(); parts.forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; } const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = `<span style="--wi:${k++}">${esc(p)}</span>`; frag.appendChild(w); }); n.replaceWith(frag); } else if (n.nodeType === 1) walk(n); });
+    const walk = (node) => [...node.childNodes].forEach((n) => { if (n.nodeType === 3) { const parts = n.textContent.split(/(\s+)/); const frag = document.createDocumentFragment(); parts.forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; } const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = `<span style="--wi:${k++}">${esc(p)}</span>`; frag.appendChild(w); }); n.replaceWith(frag); } else if (n.nodeType === 1 && !n.classList.contains('hl')) walk(n); });
     walk(el); el.classList.add('is-split');
   }));
   run('reveal', () => {
