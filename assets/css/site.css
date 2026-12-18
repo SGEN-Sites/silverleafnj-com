@@ -24,7 +24,7 @@
   --charcoal: #393430;    /* text on cream 10.9:1 */
   --cream: #F6F2EF; --cream-2: #EFE8E1; --paper: #FBF9F7; --white: #FFFFFF; --gray: #F8F9FA;
   /* derived */
-  --forest-hi: #6FA35C; --forest-2: #2F5A28; --forest-3: #24442A; --night: #13231A; --night-2: #182C20; --night-3: #0D1912;
+  --forest-hi: #6FA35C; --forest-2: #2F5A28; --forest-3: #24442A; --night: #16301F; --night-2: #1B3725; --night-3: #122819; /* deep forest, never black */
   --sage: #C6CFC0; --sage-2: #E6EBE2; --sage-3: #D5DDCF; /* silver-sage: the one added accent, a nod to the name */
   --amber: #F0A04B; --amber-2: #FFD596; --sun: #FFB45C;
   --ink: var(--charcoal); --ink-2: var(--brown); --ink-3: #6F6052; /* ink-3 on cream 5.4:1 */
@@ -152,7 +152,7 @@ main { display: block; outline: none; }
 .band--white { background: var(--paper); }
 .band--sage { background: linear-gradient(180deg, var(--sage-2), #EEF1EA); }
 .band--forest { background: var(--forest-2); color: var(--on-dark); }
-.band--night { background: var(--night); color: var(--on-dark); }
+.band--night { background: radial-gradient(90% 70% at 88% 6%, rgba(93, 127, 45, .32), transparent 62%), radial-gradient(80% 80% at 4% 98%, rgba(61, 114, 51, .34), transparent 64%), var(--night); color: var(--on-dark); } /* depth on every dark band, moss layer or not */
 .band--forest .shead__lead, .band--night .shead__lead { color: var(--on-dark-2); }
 .band--night .shead__t, .band--forest .shead__t { color: #fff; }
 .sheet { margin-top: calc(-1 * var(--r-xl)); border-radius: var(--r-xl) var(--r-xl) 0 0; z-index: 2; box-shadow: 0 -30px 60px -30px rgba(10, 20, 12, .35); }
@@ -387,7 +387,7 @@ body.page-home { padding-top: 0; }
 }
 
 /* footer */
-.ftr { position: relative; overflow: hidden; isolation: isolate; padding: clamp(70px, 9vw, 130px) 0 calc(40px + var(--bottom-stack)); background: var(--night-3); color: var(--on-dark-2); }
+.ftr { position: relative; overflow: hidden; isolation: isolate; padding: clamp(70px, 9vw, 130px) 0 calc(40px + var(--bottom-stack)); background: radial-gradient(70% 60% at 86% 0%, rgba(93, 127, 45, .28), transparent 62%), radial-gradient(60% 70% at 0% 100%, rgba(61, 114, 51, .28), transparent 62%), var(--night-3); color: var(--on-dark-2); }
 .ftr__glow { position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 50% at 80% 0%, rgba(240, 160, 75, .22), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgba(61, 114, 51, .45), transparent 70%); }
 .ftr__leaf { position: absolute; right: -4%; bottom: -8%; z-index: -1; width: min(64vw, 760px); opacity: .05; }
 .ftr a { color: inherit; text-decoration: none; transition: color .2s; }
@@ -457,7 +457,7 @@ body.page-home { padding-top: 0; }
 .ph__facts a { text-decoration: none; }
 .ph--compact { padding: 34px 0 40px; }
 .ph--compact .ph__h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); }
-.ph--dark { background: var(--night); color: var(--on-dark); }
+.ph--dark { background: radial-gradient(90% 70% at 88% 6%, rgba(93, 127, 45, .32), transparent 62%), radial-gradient(80% 80% at 4% 98%, rgba(61, 114, 51, .34), transparent 64%), var(--night); color: var(--on-dark); }
 .ph--dark::before { display: none; }
 .ph--dark .ph__h1 { color: #fff; }
 .ph--dark .ph__lead { color: var(--on-dark-2); }
@@ -754,7 +754,7 @@ body.page-home { padding-top: 0; }
 .ctab { position: relative; overflow: hidden; isolation: isolate; padding: clamp(90px, 12vw, 180px) 0; color: #fff; text-align: center; }
 .ctab__bg { position: absolute; inset: -12% 0; z-index: -2; }
 .ctab__bg img { width: 100%; height: 100%; object-fit: cover; }
-.ctab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13, 25, 18, .55), rgba(13, 25, 18, .72)), radial-gradient(60% 70% at 50% 40%, rgba(240, 160, 75, .2), transparent 70%); }
+.ctab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 44, 28, .48), rgba(20, 44, 28, .66)), radial-gradient(60% 70% at 50% 40%, rgba(240, 160, 75, .2), transparent 70%); }
 .ctab__in { display: grid; justify-items: center; }
 .ctab__in .kicker { justify-content: center; }
 .ctab__t { font-size: var(--fs-h1); max-width: 14ch; }

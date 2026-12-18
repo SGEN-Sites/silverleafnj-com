@@ -24,6 +24,7 @@
 - Every sideways scroller fades at the edge where more waits; nothing scrolls under a hard cut.
 - Hover lifts never clipped; overlay cards never on a face; photos share one grade.
 - Lockups stay upright (no tilted text or tilted product cards).
+- Dark surfaces are deep forest (#16301F, footer #122819), never flat black: every dark band, dark hero and the footer carry soft forest and olive glows in their background, with or without the moving moss layer.
 
 ## Color roles
 Forest #3D7233 leads immersive sections; leaf #9AB435 is for highlights and active states (on dark grounds only, 6.9:1); CTAs use the brand orange deepened to #B35E1F so white labels pass 4.6:1; cream #F6F2EF and white are the base; brown #5B4834 and charcoal #393430 carry text; silver-sage #C6CFC0 is the one added accent, a nod to the name. Contrast notes sit next to each token in `src/styles/01-base.css`.
