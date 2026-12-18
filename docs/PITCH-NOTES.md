@@ -20,6 +20,7 @@ Preview (noindex): https://sgen-sites.github.io/silverleafnj-com/ · Captured: D
 6. **Fonts:** the brand face is ITC Avant Garde Gothic Pro. The preview uses TeX Gyre Adventor, an open revival. A web licence for the real face can be dropped in.
 
 ## Live-site defects found during capture
+- The Education and Cannabis Basics pages say "Methods of using marijuana can be discussed with a **Verilife** representative": another dispensary's name. The redesign reads "a Silverleaf representative".
 - The "What Customers Are Saying" block shows no reviews; the Instagram feed renders empty.
 - Home page brand logos link to the wrong brands (Simply Herb, Illicit and Wana to Airo; Pete's Farmstand to Hamilton Farms).
 - Links to pages that do not exist: `/new-brunswick-nj/`, `/piscataway-nj/`, `/shop-adult-use/`; the nav links `/princeton-nj/` while the page lives at `/princeton-nj-cannabis-dispensary/`.

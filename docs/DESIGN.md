@@ -16,6 +16,15 @@
 | Price-guide accordion | a large title at rest over one big, faint line icon that fills the card (no container); on wide screens the hovered card widens and its details come in beside the title (fixed-width columns, so nothing reflows), on touch screens a tap opens it |
 | Category tiles carry no icon | the object above the name already says what the category is |
 
+## Rules that run on every page (set on the home page, applied site-wide)
+- Card icons have no container: one large faint line drawing behind the text (accordion, guide cards, feature cards, notes, steps, pillars, bento, values). Navigation shows plain line icons.
+- No icon that repeats what an image or heading already says.
+- Compact sections; a heading beside its copy where both fit.
+- Even grids with flush edges; a long list gets a search (towns, glossary, FAQ, longer question lists).
+- Every sideways scroller fades at the edge where more waits; nothing scrolls under a hard cut.
+- Hover lifts never clipped; overlay cards never on a face; photos share one grade.
+- Lockups stay upright (no tilted text or tilted product cards).
+
 ## Color roles
 Forest #3D7233 leads immersive sections; leaf #9AB435 is for highlights and active states (on dark grounds only, 6.9:1); CTAs use the brand orange deepened to #B35E1F so white labels pass 4.6:1; cream #F6F2EF and white are the base; brown #5B4834 and charcoal #393430 carry text; silver-sage #C6CFC0 is the one added accent, a nod to the name. Contrast notes sit next to each token in `src/styles/01-base.css`.
 

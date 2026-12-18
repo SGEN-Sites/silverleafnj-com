@@ -463,13 +463,16 @@ body.page-home { padding-top: 0; }
 .ph--dark .ph__lead { color: var(--on-dark-2); }
 .ph--dark .crumbs { color: var(--on-dark-3); }
 .ph__moss { opacity: .85; }
-.ph__big { margin: 8px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(4.4rem, 2rem + 10vw, 11rem); line-height: .82; letter-spacing: -.06em; color: var(--leaf); }
-.ph__big span:last-child { font-size: .42em; letter-spacing: -.02em; color: #fff; }
+.ph__big { display: flex; align-items: stretch; margin: 8px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(4.4rem, 2rem + 10vw, 11rem); line-height: .82; letter-spacing: -.06em; color: var(--leaf); }
+/* as on the home deals band: % and OFF! stacked beside the numerals, level with their top and baseline, upright */
+.ph__big-side { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: .04em 0 .07em .05em; }
+.ph__big-side span:first-child { font-size: .45em; line-height: .9; }
+.ph__big-side span:last-child { font-size: .19em; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
 .ph__media--deals { min-height: 420px; }
 .floaty { position: absolute; width: 46%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); border-radius: 26px; background: #fff; padding: 6%; }
-.floaty--0 { left: 4%; top: 6%; rotate: -8deg; }
-.floaty--1 { right: 2%; top: 22%; rotate: 7deg; }
-.floaty--2 { left: 24%; bottom: 0; rotate: -2deg; }
+.floaty--0 { left: 4%; top: 6%; }
+.floaty--1 { right: 2%; top: 22%; }
+.floaty--2 { left: 24%; bottom: 0; } /* upright, layered by position and depth only */
 .ph--post .ph__media { align-self: end; }
 .crumbs { margin-bottom: 18px; color: var(--ink-3); font-size: .9rem; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1548,3 +1551,33 @@ body.page-home { padding-top: 0; }
   .splash { display: none; }
 }
 @media print { .top, .pickbar, .ftr, .drawer, .gate, .bag, .search { display: none !important; } body { padding: 0; } }
+
+/* ---------- site-wide principles set on the home page ---------------------------------------------------------------- */
+/* Card icons: no container, one large faint line drawing behind the text (as on the home accordion and guide cards) */
+.feat, .notes li, .howto li, .pillars li, .bento__i, .vgrid li { position: relative; isolation: isolate; overflow: hidden; }
+.feat__ic, .notes li > .ico, .howto li > .ico, .pillars__ic, .bento__ic, .vgrid__ic {
+  position: absolute; z-index: -1; top: 50%; right: -6%; width: 72%; max-height: 140%; height: auto; aspect-ratio: 1;
+  display: grid; place-items: center; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--orange); opacity: .09; pointer-events: none; transform: translateY(-50%) rotate(-12deg);
+  transition: transform .8s var(--ease), opacity .5s var(--ease); }
+:is(.feat__ic, .pillars__ic, .bento__ic, .vgrid__ic) svg { width: 100%; height: 100%; }
+:is(.notes li, .howto li) > .ico, :is(.feat__ic, .pillars__ic, .bento__ic, .vgrid__ic) .ico { stroke-width: .8; }
+:is(.feat, .pillars li, .bento__i, .vgrid li):hover :is(.feat__ic, .pillars__ic, .bento__ic, .vgrid__ic), .notes li:hover > .ico { opacity: .14; transform: translateY(-50%) rotate(-4deg) scale(1.04); }
+.howto li > .ico { top: auto; bottom: -18%; transform: rotate(-12deg); } /* the step number keeps the top corner */
+.howto li:hover > .ico { opacity: .14; transform: rotate(-4deg) scale(1.04); }
+.vgrid__ic, .bento__i--wide .bento__ic { color: var(--leaf); opacity: .16; } /* on dark grounds the drawing is leaf */
+.bento__i--wide .bento__ic { right: auto; left: 20%; width: 40%; } /* the photo keeps the right side */
+.pillars li > div, .notes li > :not(.ico), .vgrid li > b { position: relative; }
+/* menu icons: the line drawing alone, no tinted leaf tile */
+.mega__ic { width: 30px; height: 30px; border-radius: 0; background: none; color: var(--forest); }
+.mega__ic .live-ico { width: 26px; height: 26px; }
+/* sideways scrollers fade at the edge where more waits, like the product rails (the script adds .xfade only while one overflows) */
+.xfade { --fr: 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); transition: --fl .35s var(--ease), --fr .35s var(--ease); }
+.xfade.more-l { --fl: 32px; }
+.xfade.at-end { --fr: 0px; }
+/* long lists get a search, like the towns (the script builds the bar; without it the whole list shows) */
+.finder { margin: 0 0 22px; }
+.finder .towns-find__bar { margin-bottom: 0; }
+.finder__none { margin: 12px 0 0; padding: 14px 18px; border-radius: var(--r-m); background: var(--sage-2); color: var(--forest-2); font-weight: 600; }
+.towns-find--wide { max-width: 880px; margin: 28px auto 0; }
+.flow > [hidden], .faqs[hidden], details.faq[hidden] { display: none !important; } /* filtered out by a search bar */

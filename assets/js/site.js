@@ -292,6 +292,33 @@
 
   /* ---------------- map facade, blog chips, deal filters, demo forms, progress, calendar label */
   run('map', () => $$('[data-map-load]').forEach((b) => b.addEventListener('click', () => { const m = b.closest('[data-map]'); const f = document.createElement('iframe'); f.src = m.dataset.src; f.title = 'Map: Silverleaf Dispensary, 1743 NJ-27, Somerset'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; m.appendChild(f); m.classList.add('is-live'); })));
+  /* sideways scrollers fade at the edge where more waits; .xfade only while one really overflows, so a grid is never masked */
+  run('xfade', () => $$('.cats, .tabs__list, .edu, .subnav ul, .dealbar .chips, .pills ul').forEach((el) => {
+    const upd = () => { const over = el.scrollWidth > el.clientWidth + 2; el.classList.toggle('xfade', over); el.classList.toggle('more-l', over && el.scrollLeft > 6); el.classList.toggle('at-end', !over || el.scrollLeft + el.clientWidth > el.scrollWidth - 6); };
+    upd(); el.addEventListener('scroll', upd, { passive: true }); if ('ResizeObserver' in window) new ResizeObserver(upd).observe(el);
+  }));
+  /* long lists get a search bar (built here, so nothing inert shows without JavaScript): the glossary's terms, and any page
+     with ten or more questions outside tab panels */
+  run('finder', () => {
+    const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+    const make = (ph, total, noun) => { const w = document.createElement('div'); w.className = 'finder'; w.innerHTML = `<div class="towns-find__bar"><label class="towns-find__box">${ICON('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>')}<input type="search" placeholder="${ph}" autocomplete="off" spellcheck="false" aria-label="${ph}"></label><p class="towns-find__n" aria-live="polite">${total} ${noun}</p></div><p class="finder__none" hidden>Nothing matches yet. Try a shorter word.</p>`; return w; };
+    const wire = (w, items, total, noun, after) => { const q = $('input', w), n = $('.towns-find__n', w), none = $('.finder__none', w);
+      const apply = () => { const v = norm(q.value); let shown = 0; items.forEach((el) => { const hit = !v || norm(el.textContent).includes(v); el.hidden = !hit; if (hit) shown++; }); after(v); n.textContent = v ? `${shown} of ${total} ${noun}` : `${total} ${noun}`; none.hidden = shown > 0; };
+      q.addEventListener('input', apply); q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; apply(); } }); };
+    $$('.band--content .flow').forEach((flow) => {
+      const terms = $$(':scope > p', flow).filter((p) => p.firstElementChild?.tagName === 'STRONG' && p.querySelector('br'));
+      if (terms.length < 20) return;
+      const letters = $$(':scope > h2[id]', flow).filter((h) => h.id.length === 1); const figs = $$(':scope > figure', flow);
+      const w = make('Find a term', terms.length, 'terms'); (letters[0] || terms[0]).before(w);
+      wire(w, terms, terms.length, 'terms', (v) => { letters.forEach((h) => { let el = h.nextElementSibling, any = false; while (el && el.tagName !== 'H2') { if (el.tagName === 'P' && !el.hidden && terms.includes(el)) any = true; el = el.nextElementSibling; } h.hidden = !!v && !any; }); figs.forEach((f) => { f.hidden = !!v; }); });
+    });
+    const faqs = $$('details.faq').filter((d) => !d.closest('[role="tabpanel"]'));
+    if (faqs.length >= 10) {
+      const groups = [...new Set(faqs.map((d) => d.closest('.faqs')))].filter(Boolean);
+      const w = make('Search the questions', faqs.length, 'questions'); groups[0].before(w);
+      wire(w, faqs, faqs.length, 'questions', () => groups.forEach((g) => { const any = $$('details.faq', g).some((d) => !d.hidden); g.hidden = !any; const h = g.previousElementSibling; if (h && /^H[23]$/.test(h.tagName) && g !== groups[0]) h.hidden = !any; }));
+    }
+  });
   /* towns we serve: filter as you type, Enter opens the first match, Escape clears; phones start with ten towns */
   run('towns', () => $$('[data-towns-find]').forEach((f) => {
     const q = $('[data-town-q]', f), items = $$('[data-towns] li', f), n = $('[data-town-n]', f), none = $('[data-town-none]', f), more = $('[data-town-more]', f);
